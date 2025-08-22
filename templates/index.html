@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SilentSaver - Stay Focused</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f0f9ff;
+      color: #333;
+    }
+
+    header {
+      background: #dbeafe;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: #1d4ed8;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .cta-buttons {
+      margin-top: 20px;
+    }
+
+    .cta-buttons a {
+      background-color: #2563eb;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin: 10px;
+      display: inline-block;
+      transition: 0.3s ease;
+    }
+
+    .cta-buttons a:hover {
+      background-color: #1e40af;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .about, .how-it-works {
+      text-align: center;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .feature-card {
+      background-color: #e0f2fe;
+      padding: 20px;
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-card i {
+      font-size: 2rem;
+      color: #2563eb;
+      margin-bottom: 10px;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .step {
+      flex: 1 1 200px;
+      background: #dbeafe;
+      padding: 20px;
+      margin: 10px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .step:hover {
+      background-color: #bfdbfe;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #e0e7ff;
+      margin-top: 60px;
+      font-size: 0.9rem;
+    }
+
+    a.github {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+
+      .cta-buttons a {
+        display: block;
+        width: 80%;
+        margin: 10px auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>SilentSaver</h1>
+    <p>Study Smart. Block Distractions. Improve Focus.</p>
+    <div class="cta-buttons">
+
+      <a href="#start">Start Timer</a>
+
+      <div id="timer-section">
+  <h2 id="session-label">Focus Session</h2>
+  <h1 id="timer-display">25:00</h1>
+  
+</div>
+
+  <button onclick="stopTimer()" style="margin-top: 10px; padding: 10px 20px; border: none; background-color: #ef4444; color: white; border-radius: 5px;"class="stop-btn">Stop Timer</button>
+</div>
+
+      <a href="#focus.html">Go to Focus Mode</a>
+      <a href="#progress.html">View Progress</a>
+
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <h2>Why SilentSaver?</h2>
+    <p>SilentSaver helps students stay focused using a Pomodoro-style timer, reducing distractions and improving productivity.</p>
+    <p>Built with love to make study time efficient and mindful.</p>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="feature-card">
+      <i class="fas fa-stopwatch"></i>
+      <h3>Focus Timer</h3>
+      <p>Set a session and stay on track with a minimal interface.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-chart-line"></i>
+      <h3>Session Tracking</h3>
+      <p>Track your productivity over time (Coming Soon).</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-bell-slash"></i>
+      <h3>Distraction-Free Mode</h3>
+      <p>Eliminate interruptions for deep work.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-bell"></i>
+      <h3>Break Reminders</h3>
+      <p>Get notified when it’s time to take a well-earned break.</p>
+    </div>
+  </section>
+
+  <!-- How it Works Section -->
+  <section class="how-it-works" id="how">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <h3>1. Set Your Timer</h3>
+        <p>Choose your desired study session length.</p>
+      </div>
+      <div class="step">
+        <h3>2. Start Studying</h3>
+        <p>Begin your distraction-free focus session.</p>
+      </div>
+      <div class="step">
+        <h3>3. Take Breaks</h3>
+        <p>Get reminded when it's time to recharge.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    Developed by Mamta &copy; 2025 |
+    <a href="https://github.com/yourgithubprofile" class="github" target="_blank">GitHub</a>
+  </footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
+
